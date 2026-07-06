@@ -125,7 +125,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
       },
       generic: {
         service: this.Service.Switch,
-        handlers: [this.addTriggerCharacteristic],
+        handlers: [this.addStatusChangeCharacteristic],
       },
       "switched-generic": {
         service: this.Service.Switch,
