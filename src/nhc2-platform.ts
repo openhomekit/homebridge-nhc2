@@ -125,7 +125,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
       },
       generic: {
         service: this.Service.Switch,
-        handlers: [this.addStatusChangeCharacteristic],
+        handlers: [this.addTriggerCharacteristic],
       },
       "switched-generic": {
         service: this.Service.Switch,
@@ -288,15 +288,16 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService: Service,
     newAccessory: PlatformAccessory,
   ) => {
-    newService
-      .getCharacteristic(this.Characteristic.On)
-      .on(
-        CharacteristicEventTypes.SET,
-        (_: CharacteristicValue, callback: CharacteristicSetCallback) => {
+    const characteristic = newService.getCharacteristic(this.Characteristic.On);
+    characteristic.on(
+      CharacteristicEventTypes.SET,
+      (value: CharacteristicValue, callback: CharacteristicSetCallback) => {
+        if (value as boolean !== characteristic.value as boolean) {
           this.nhc2.sendTriggerBasicStateCommand(newAccessory.UUID);
-          callback();
-        },
-      );
+        }
+        callback();
+      },
+    );
   };
 
   private addOnFanCharacteristic = (
