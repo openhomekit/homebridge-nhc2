@@ -1,4 +1,4 @@
-import { Logging, PlatformConfig } from "homebridge";
+import type { Logging, PlatformConfig } from "homebridge";
 
 export class NHC2Logger {
   private readonly wrappedLogger: Logging;
