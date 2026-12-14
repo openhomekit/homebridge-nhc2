@@ -44,3 +44,9 @@
   * Min temp for homebridge is 10 where as Niko supports as low as 7. 
     * Any temp set under 10 degrees in Niko will be displayed as 10. 
   * Changed the default override time from 24h to 60min
+
+## v3.4.1
+
+* Added Node.js 24 and 26 support
+* Fixed the "incorrect plugin identifier" warning
+* Updated Homebridge and TypeScript development dependencies

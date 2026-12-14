@@ -4,11 +4,9 @@ import { Event } from "@openhomekit/nhc2-hobby-api/lib/event/event";
 import { FanSpeed } from "@openhomekit/nhc2-hobby-api/lib/event/FanSpeed";
 import { Program } from "@openhomekit/nhc2-hobby-api/lib/event/Program";
 import { NHC2 } from "@openhomekit/nhc2-hobby-api/lib/NHC2";
-import {
+import type {
   API,
-  APIEvent,
   Characteristic,
-  CharacteristicEventTypes,
   CharacteristicSetCallback,
   CharacteristicValue,
   DynamicPlatformPlugin,
@@ -21,7 +19,7 @@ import {
 
 import { NHC2Logger } from "./nhc2-logger";
 
-const PLUGIN_NAME = "homebridge-nhc2";
+const PLUGIN_NAME = "@openhomekit/homebridge-nhc2";
 const PLATFORM_NAME = "NHC2";
 
 let hap: HAP;
@@ -68,7 +66,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
 
     this.log.info("NHC2Platform finished initializing!");
 
-    api.on(APIEvent.DID_FINISH_LAUNCHING, async () => {
+    api.on("didFinishLaunching", async () => {
       this.log.info("NHC2Platform 'didFinishLaunching'");
 
       await this.nhc2.subscribe();
@@ -255,7 +253,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.On)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (value: CharacteristicValue, callback: CharacteristicSetCallback) => {
           this.nhc2.sendStatusChangeCommand(
             newAccessory.UUID,
@@ -273,7 +271,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.Brightness)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (value: CharacteristicValue, callback: CharacteristicSetCallback) => {
           this.nhc2.sendBrightnessChangeCommand(
             newAccessory.UUID,
@@ -291,7 +289,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.On)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (_: CharacteristicValue, callback: CharacteristicSetCallback) => {
           this.nhc2.sendTriggerBasicStateCommand(newAccessory.UUID);
           callback();
@@ -306,7 +304,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.RotationSpeed)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (value: CharacteristicValue, callback: CharacteristicSetCallback) => {
           const typedValue = value as number;
           switch (true) {
@@ -334,7 +332,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.On)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (_: CharacteristicValue, callback: CharacteristicSetCallback) => {
           this.nhc2.sendFanSpeedCommand(newAccessory.UUID, FanSpeed.Low);
           callback();
@@ -349,7 +347,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.TargetPosition)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (value: CharacteristicValue, callback: CharacteristicSetCallback) => {
           this.nhc2.sendPositionChangeCommand(
             newAccessory.UUID,
@@ -367,7 +365,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.TargetTemperature)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (value: CharacteristicValue, callback: CharacteristicSetCallback) => {
           if (
             (value as number) ===
@@ -399,7 +397,7 @@ class NHC2Platform implements DynamicPlatformPlugin {
     newService
       .getCharacteristic(this.Characteristic.TargetHeatingCoolingState)
       .on(
-        CharacteristicEventTypes.SET,
+        "set",
         (value: CharacteristicValue, callback: CharacteristicSetCallback) => {
           switch (value) {
             case 0:
