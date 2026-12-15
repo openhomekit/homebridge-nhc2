@@ -19,6 +19,7 @@ import {
   Service,
 } from "homebridge";
 
+import { logConnectionErrors, watchTokenExpiry } from "./nhc2-diagnostics";
 import { NHC2Logger } from "./nhc2-logger";
 
 const PLUGIN_NAME = "homebridge-nhc2";
@@ -65,6 +66,8 @@ class NHC2Platform implements DynamicPlatformPlugin {
       password: this.config.password,
       rejectUnauthorized: false,
     });
+    logConnectionErrors(this.nhc2.client, this.log);
+    watchTokenExpiry(this.config.password, this.log);
 
     this.log.info("NHC2Platform finished initializing!");
 
